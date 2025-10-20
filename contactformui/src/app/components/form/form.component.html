@@ -1,0 +1,100 @@
+<div class="form-container">
+  <form class="form" [formGroup]="form" (ngSubmit)="onSubmit()">
+    <h1 class="form-title">Contact Us</h1>
+
+    <div class="section-container fName-container">
+      <label for="fName" class="section-label fName-label"
+        >First Name <span class="asterisk">*</span></label
+      >
+      <input
+        type="text"
+        class="text-input fname-input"
+        formControlName="firstName"
+        id="fName"
+      />
+    </div>
+
+    <div class="section-container lName-container">
+      <label for="lName" class="section-label lName-label"
+        >Last Name <span class="asterisk">*</span></label
+      >
+      <input
+        type="text"
+        class="text-input lName-input"
+        formControlName="lastName"
+      />
+    </div>
+
+    <div class="section-container email-container">
+      <label for="email" class="section-label email-label"
+        >Email Address <span class="asterisk">*</span></label
+      >
+      <input
+        type="text"
+        class="text-input email-input"
+        formControlName="email"
+        id="email"
+      />
+    </div>
+
+    <div class="radio-group-container">
+      <p class="section-label">Query Type <span class="asterisk">*</span></p>
+      <div
+        class="radio-container general-enquiry-container"
+        [ngClass]="{ active: selectedRadio === 'general-enquiry' }"
+        (click)="setRadio('general-enquiry')"
+      >
+        <input
+          type="radio"
+          id="general-enquiry"
+          name="queryType"
+          class="radio-input"
+          formControlName="queryType"
+          value="General Enquiry"
+        />
+        <label for="general-enquiry" class="radio-label general-enquiry-label"
+          >General Enquiry</label
+        >
+      </div>
+
+      <div
+        class="radio-container support-request-container"
+        [ngClass]="{ active: selectedRadio === 'support-request' }"
+        (click)="setRadio('support-request')"
+      >
+        <input
+          type="radio"
+          id="support-request"
+          name="queryType"
+          class="radio-input"
+          formControlName="queryType"
+          value="Support Request"
+        />
+        <label for="support-request" class="radio-label support-request-label"
+          >Support Request</label
+        >
+      </div>
+    </div>
+
+    <div class="section-container message-container">
+      <label for="" class="section-label message-label"
+        >Message <span class="asterisk">*</span></label
+      >
+      <textarea class="message-textarea" formControlName="message"></textarea>
+    </div>
+
+    <div class="checkbox-container">
+      <input type="checkbox" class="checkbox-input" formControlName="consent" />
+      <label for="" class="section-label checkbox-label"
+        >I consent to being contacted by the team
+        <span class="asterisk">*</span></label
+      >
+    </div>
+
+    <button type="submit" class="button">Submit</button>
+
+    @if(emailIsInvalid) {
+    <p class="control-error">Please enter a valid email address.</p>
+    }
+  </form>
+</div>
